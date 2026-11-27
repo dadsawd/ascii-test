@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Не грусти ❤️</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Courier New', Courier, monospace;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: relative;
+      display: inline-block;
+    }
+
+    pre {
+      font-size: clamp(14px, 3vw, 22px);
+      line-height: 1.25;
+      margin: 0;
+      user-select: none;
+    }
+
+    #cat-body {
+      display: inline-block;
+      transition: transform 0.25s ease-in-out;
+    }
+
+    #cat-body.mirrored {
+      transform: scaleX(-1);
+    }
+
+    .stem {
+      color: #4caf50;
+    }
+
+    .rose {
+      color: #ff2a5f;
+      font-weight: bold;
+    }
+
+    .heart {
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .heart.filled {
+      color: #ff2a5f;
+      text-shadow: 0 0 8px rgba(255, 42, 95, 0.7);
+    }
+
+    .heart.outline {
+      color: #ff8fa3;
+      text-shadow: none;
+    }
+
+    #caption {
+      margin-top: 24px;
+      font-size: clamp(20px, 4vw, 32px);
+      font-weight: bold;
+      letter-spacing: 2px;
+      transition: color 0.4s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+<div class="scene">
+<pre>
+   <span class="heart h1">♥</span>       <span class="heart h2">♡</span>     <span class="heart h1">♥</span>
+ <span class="heart h2">♡</span> <span id="cat-body">  /\     /\
+  {  `---'  }
+  {  O   O  }
+  ~~>  V  <~~
+   \  \|/<span class="stem">----/--<</span><span class="rose">{{@</span>
+    `-----'____
+    /     \    \_
+   {       }\  )_\_   _
+
+   |  \_/  |/ /  \_\_/ )
+    \__/  /(_/     \__/
+      (__/            </span> <span class="heart h1">♥</span>
+   <span class="heart h1">♥</span>               <span class="heart h2">♡</span>
+</pre>
+</div>
+
+<div id="caption">✨ Не грусти ✨</div>
+
+<script>
+  const h1Elements = document.querySelectorAll('.h1');
+  const h2Elements = document.querySelectorAll('.h2');
+  const catBody = document.getElementById('cat-body');
+  const caption = document.getElementById('caption');
+
+  const colors = ['#ff2a5f', '#ffbe0b', '#00f5d4', '#ff70a6', '#a2d2ff'];
+  const phrases = [
+    '✨ Не грусти ✨',
+    '💖 НЕ ГРУСТИ 💖',
+    '🌸 Не грусти 🌸',
+    '💫 НЕ ГРУСТИ 💫'
+  ];
+
+  let step = 0;
+
+  function animate() {
+    const isEven = step % 2 === 0;
+
+    // Инверсия сердечек
+    h1Elements.forEach(el => {
+      el.textContent = isEven ? '♥' : '♡';
+      el.className = isEven ? 'heart h1 filled' : 'heart h1 outline';
+    });
+
+    h2Elements.forEach(el => {
+      el.textContent = isEven ? '♡' : '♥';
+      el.className = isEven ? 'heart h2 outline' : 'heart h2 filled';
+    });
+
+    // Автоматическое отзеркаливание кота каждые 2 такта (~1.1 сек)
+    if (Math.floor(step / 2) % 2 === 1) {
+      catBody.classList.add('mirrored');
+    } else {
+      catBody.classList.remove('mirrored');
+    }
+
+    // Смена цвета и текста подписи
+    caption.style.color = colors[step % colors.length];
+    caption.textContent = phrases[step % phrases.length];
+    caption.style.transform = isEven ? 'scale(1)' : 'scale(1.06)';
+
+    step++;
+  }
+
+  animate();
+  setInterval(animate, 550);
+</script>
+
+</body>
+</html>
